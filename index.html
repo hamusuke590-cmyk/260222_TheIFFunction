@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IF関数 最強図解ガイド</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f0f4f8; /* 背景色を少し柔らかく変更 */
+        }
+        /* フロー矢印の装飾用 */
+        .arrow-right::after {
+            content: '';
+            display: inline-block;
+            width: 0; 
+            height: 0; 
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 15px solid #bfdbfe; /* blue-200 */
+        }
+        /* カードのホバーエフェクト */
+        .interactive-card {
+            transition: all 0.3s ease;
+        }
+        .interactive-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-16 mt-8">
+            <div class="inline-block bg-blue-100 text-blue-700 font-bold px-4 py-1 rounded-full text-sm mb-4">Excel初心者必見！</div>
+            <h1 class="text-4xl md:text-6xl font-black text-slate-800 mb-6 tracking-tight">
+                <span class="text-blue-600">IF関数</span>の教科書
+            </h1>
+            <p class="text-slate-500 text-lg md:text-xl font-medium">「もしも」を自動化する最強の味方</p>
+        </header>
+
+        <!-- Section 1: Concept (Revised) -->
+        <section class="bg-white rounded-3xl shadow-lg p-6 md:p-12 mb-12 border border-slate-100 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-400 to-indigo-500"></div>
+            
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 flex items-center text-slate-800">
+                <span class="bg-blue-100 text-blue-600 w-10 h-10 rounded-full flex items-center justify-center mr-4 text-lg shadow-sm">1</span>
+                IF関数ってなに？
+            </h2>
+            
+            <p class="text-slate-600 leading-relaxed mb-10 text-lg">
+                IF（イフ）関数を一言でいうと、<span class="font-bold text-red-500 bg-red-50 px-2 py-1 rounded">「条件によって結果を分ける」</span>魔法の命令です。<br>
+                もっとも身近な例で考えてみましょう。
+            </p>
+
+            <!-- Improved Visualization Chart -->
+            <div class="bg-slate-50 p-8 rounded-3xl border border-slate-200">
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
+                    
+                    <!-- Condition Card -->
+                    <div class="bg-white p-6 rounded-2xl shadow-md interactive-card w-full md:w-64 border-l-4 border-blue-500 flex flex-col items-center">
+                        <div class="text-5xl mb-4 p-4 bg-blue-50 rounded-full">☔️</div>
+                        <div class="font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full text-sm mb-2">条件</div>
+                        <div class="text-lg font-bold">雨が降ってる？</div>
+                    </div>
+
+                    <!-- Flow Arrow (Desktop) -->
+                    <div class="hidden md:flex flex-col items-center text-slate-300">
+                        <span class="text-4xl font-bold">→</span>
+                        <span class="text-sm font-bold text-slate-400 mt-1">Check</span>
+                    </div>
+                    <!-- Flow Arrow (Mobile) -->
+                    <div class="md:hidden text-slate-300 transform rotate-90 text-4xl">→</div>
+
+                    <!-- Branching Results -->
+                    <div class="flex flex-col sm:flex-row gap-6 w-full md:w-auto">
+                        <!-- True Case -->
+                        <div class="flex-1 bg-green-50 p-6 rounded-2xl border-2 border-green-200 relative min-w-[200px] interactive-card text-center">
+                            <span class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-green-500 text-white text-xs font-bold px-4 py-1 rounded-full shadow-sm">
+                                YESなら (真)
+                            </span>
+                            <div class="text-4xl mb-3 mt-2">🌂</div>
+                            <div class="text-xl font-bold text-green-800 whitespace-nowrap">傘を持つ</div>
+                        </div>
+
+                        <!-- False Case -->
+                        <div class="flex-1 bg-rose-50 p-6 rounded-2xl border-2 border-rose-200 relative min-w-[200px] interactive-card text-center">
+                            <span class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-rose-500 text-white text-xs font-bold px-4 py-1 rounded-full shadow-sm">
+                                NOなら (偽)
+                            </span>
+                            <div class="text-4xl mb-3 mt-2">🌤️</div>
+                            <div class="text-xl font-bold text-rose-800 whitespace-nowrap">手ぶら</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Syntax -->
+        <section class="bg-white rounded-3xl shadow-lg p-6 md:p-12 mb-12 border border-slate-100">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 flex items-center text-slate-800">
+                <span class="bg-blue-100 text-blue-600 w-10 h-10 rounded-full flex items-center justify-center mr-4 text-lg shadow-sm">2</span>
+                書き方のルール（構文）
+            </h2>
+            <p class="text-slate-600 mb-6 text-lg">セルにはこのように入力します。3つのパーツを<span class="font-bold bg-yellow-100 px-1">半角カンマ ( , )</span> で区切るのがコツです。</p>
+            
+            <div class="bg-slate-800 text-white p-6 md:p-8 rounded-2xl font-mono text-lg md:text-2xl mb-10 shadow-inner overflow-x-auto whitespace-nowrap group">
+                <span class="text-slate-400 group-hover:text-slate-200 transition">=</span>
+                <span class="text-blue-300 font-bold">IF</span>(
+                <span class="text-yellow-400 font-bold border-b-2 border-transparent hover:border-yellow-400 transition cursor-help" title="条件式">条件</span>, 
+                <span class="text-green-400 font-bold border-b-2 border-transparent hover:border-green-400 transition cursor-help" title="真の場合の値">真の場合</span>, 
+                <span class="text-rose-400 font-bold border-b-2 border-transparent hover:border-rose-400 transition cursor-help" title="偽の場合の値">偽の場合</span>
+                )
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Step 1 -->
+                <div class="interactive-card bg-yellow-50 p-6 rounded-2xl border-l-8 border-yellow-400 shadow-sm">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-yellow-400 text-yellow-900 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-2">1</span>
+                        <h3 class="font-bold text-yellow-900 text-lg">条件（テスト）</h3>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed">「80点以上か？」のようなYes/Noで答えられる質問を書きます。</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="interactive-card bg-green-50 p-6 rounded-2xl border-l-8 border-green-400 shadow-sm">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-green-400 text-green-900 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-2">2</span>
+                        <h3 class="font-bold text-green-900 text-lg">真の場合 (YES)</h3>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed">条件が「YES！」だったときに表示したい文字や計算式を書きます。</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="interactive-card bg-rose-50 p-6 rounded-2xl border-l-8 border-rose-400 shadow-sm">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-rose-400 text-rose-900 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mr-2">3</span>
+                        <h3 class="font-bold text-rose-900 text-lg">偽の場合 (NO)</h3>
+                    </div>
+                    <p class="text-slate-700 leading-relaxed">条件が「NO...」だったときに表示したい文字や計算式を書きます。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Comparison Operators -->
+        <section class="bg-white rounded-3xl shadow-lg p-6 md:p-12 mb-12 border border-slate-100">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 flex items-center text-slate-800">
+                <span class="bg-blue-100 text-blue-600 w-10 h-10 rounded-full flex items-center justify-center mr-4 text-lg shadow-sm">3</span>
+                よく使う「比べる記号」
+            </h2>
+            <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 border-b border-slate-200">
+                        <tr>
+                            <th class="px-6 py-4 font-bold text-slate-700 w-1/4">記号</th>
+                            <th class="px-6 py-4 font-bold text-slate-700 w-1/4">意味</th>
+                            <th class="px-6 py-4 font-bold text-slate-700 w-1/2">例</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 bg-white">
+                        <tr class="hover:bg-blue-50 transition-colors duration-150">
+                            <td class="px-6 py-5 font-mono font-bold text-blue-600 text-lg">>=</td>
+                            <td class="px-6 py-5 text-slate-700 font-bold">〜以上</td>
+                            <td class="px-6 py-5 text-sm text-slate-500 font-mono">A1 >= 80 <span class="text-xs text-slate-400 ml-2">(80点も含む)</span></td>
+                        </tr>
+                        <tr class="hover:bg-blue-50 transition-colors duration-150">
+                            <td class="px-6 py-5 font-mono font-bold text-blue-600 text-lg"><=</td>
+                            <td class="px-6 py-5 text-slate-700 font-bold">〜以下</td>
+                            <td class="px-6 py-5 text-sm text-slate-500 font-mono">A1 <= 30 <span class="text-xs text-slate-400 ml-2">(30点も含む)</span></td>
+                        </tr>
+                        <tr class="hover:bg-blue-50 transition-colors duration-150">
+                            <td class="px-6 py-5 font-mono font-bold text-blue-600 text-lg">></td>
+                            <td class="px-6 py-5 text-slate-700 font-bold">〜より大きい</td>
+                            <td class="px-6 py-5 text-sm text-slate-500 font-mono">A1 > 80 <span class="text-xs text-slate-400 ml-2">(81点から)</span></td>
+                        </tr>
+                        <tr class="hover:bg-blue-50 transition-colors duration-150">
+                            <td class="px-6 py-5 font-mono font-bold text-blue-600 text-lg">=</td>
+                            <td class="px-6 py-5 text-slate-700 font-bold">等しい</td>
+                            <td class="px-6 py-5 text-sm text-slate-500 font-mono">A1 = "合格"</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50 transition-colors duration-150">
+                            <td class="px-6 py-5 font-mono font-bold text-blue-600 text-lg"><></td>
+                            <td class="px-6 py-5 text-slate-700 font-bold">等しくない</td>
+                            <td class="px-6 py-5 text-sm text-slate-500 font-mono">A1 <> "欠席"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-6 flex items-start bg-orange-50 p-4 rounded-xl border border-orange-200 text-orange-800 text-sm md:text-base">
+                <span class="text-2xl mr-3">⚠️</span>
+                <p>文字を表示させたいときは <span class="font-bold bg-white px-1 border border-orange-300 rounded mx-1">" "（ダブルクォーテーション）</span> で囲むのを絶対に忘れないでください！<br>
+                <span class="text-xs opacity-75">× =IF(A1>=80, 合格, 不合格)　→ エラーになります</span></p>
+            </div>
+        </section>
+
+        <!-- Section 4: Practice Example -->
+        <section class="bg-gradient-to-br from-indigo-900 to-blue-900 rounded-3xl shadow-xl p-6 md:p-12 mb-12 text-white overflow-hidden relative">
+            <!-- Background Decoration -->
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-white opacity-5 rounded-full blur-3xl"></div>
+            
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 flex items-center relative z-10">
+                <span class="bg-indigo-700 text-white w-10 h-10 rounded-full flex items-center justify-center mr-4 text-lg shadow-lg border border-indigo-500">4</span>
+                実践！合格判定システム
+            </h2>
+            <p class="mb-10 text-indigo-100 text-lg relative z-10">「テストが70点以上なら合格、そうでなければ不合格」という表を作ってみましょう。</p>
+            
+            <div class="bg-white text-slate-800 rounded-2xl p-6 md:p-8 mb-10 shadow-2xl relative z-10">
+                <div class="flex flex-col md:flex-row md:items-center space-y-4 md:space-y-0 md:space-x-8 mb-6 border-b border-slate-100 pb-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-slate-200 text-slate-600 px-3 py-1 rounded font-mono text-sm font-bold">A1</div>
+                        <div class="text-3xl font-bold border-b-4 border-indigo-500 text-center px-4">85</div>
+                    </div>
+                    <div class="hidden md:block text-slate-300 transform rotate-90 md:rotate-0 text-2xl">➔</div>
+                    <div class="text-slate-500 text-sm bg-slate-50 px-3 py-2 rounded-lg">
+                        👈 ここに点数が入っています
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row md:items-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="bg-slate-200 text-slate-600 px-3 py-1 rounded font-mono text-sm font-bold self-start md:self-center">B1</div>
+                    <div class="w-full">
+                        <div class="text-xs text-slate-400 mb-1 ml-1 font-bold">数式を入力:</div>
+                        <div class="bg-blue-50 text-blue-700 px-5 py-4 rounded-xl font-mono text-lg md:text-xl border-2 border-blue-200 shadow-inner w-full flex items-center">
+                            <span class="mr-2 opacity-50">=</span>
+                            IF(
+                            <span class="mx-1 font-bold text-blue-600">A1 >= 70</span>, 
+                            <span class="mx-1 font-bold text-green-600">"合格"</span>, 
+                            <span class="mx-1 font-bold text-rose-600">"不合格"</span>
+                            )
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center space-y-4 relative z-10">
+                <div class="bg-indigo-800/50 backdrop-blur-sm p-6 rounded-2xl text-center w-full max-w-lg border border-indigo-700/50">
+                    <p class="text-sm text-indigo-300 mb-2 font-bold tracking-wider">COMPUTER THINKING...</p>
+                    <div class="text-xl md:text-2xl font-medium leading-relaxed">
+                        「A1は <span class="font-bold text-white">85</span> だね。<br>
+                        70以上かな... <span class="text-yellow-300 font-bold text-3xl mx-2">Yes！</span>」
+                    </div>
+                    <div class="mt-6 inline-block bg-yellow-400 text-yellow-900 px-8 py-3 rounded-full text-2xl font-black shadow-lg transform hover:scale-105 transition duration-200 cursor-default">
+                        検証結果: 合格 💮
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Encouragement -->
+        <footer class="text-center pb-20 pt-10">
+            <h3 class="text-xl font-bold text-slate-700 mb-6">お疲れ様でした！</h3>
+            <p class="text-slate-500 mb-8 max-w-2xl mx-auto">IF関数が使えるようになると、条件分岐のロジックが身につき、プログラミング的思考の第一歩になります。</p>
+            <button onclick="window.print()" class="group bg-slate-800 hover:bg-slate-700 text-white px-8 py-4 rounded-full font-bold shadow-xl transition transform hover:-translate-y-1 active:translate-y-0 flex items-center mx-auto space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-400 group-hover:text-white transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                </svg>
+                <span>このガイドを印刷・保存する</span>
+            </button>
+        </footer>
+    </div>
+
+</body>
+</html>
